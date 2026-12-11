@@ -1,0 +1,1388 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 1,
+   "id": "cb559a79-18b6-47a5-8d89-7260abf61f8d",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python\n",
+      "Python programming\n",
+      "123 python\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.capitalize()\n",
+    "# Converts the first character to uppercase and the rest to lowercase.\n",
+    "my_string = \"python\"\n",
+    "print(my_string.capitalize()) # First letter becomes capital\n",
+    "\n",
+    "my_string = \"pYTHON PROGRAMMING\"\n",
+    "print(my_string.capitalize()) # First letter capital, remaining letters lowercase\n",
+    "\n",
+    "my_string = \"123 python\"\n",
+    "print(my_string.capitalize()) # Number is unchanged, first alphabet stays same place"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 2,
+   "id": "e9a76c5c-b56c-4445-90d7-58f91489b4cf",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "der fluss\n",
+      "der fluß\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.casefold()\n",
+    "#Converts the string to lowercase more strongly than lower(), useful for case-insensitive comparison.\n",
+    "firstString = \"Der Fluß\"\n",
+    "secondString = \"Der Fluss\"\n",
+    "\n",
+    "print(firstString.casefold()) # Converts mixed case to lowercase\n",
+    "print(firstString.lower()) # Converts uppercase letters to lowercase\n",
+    "\n",
+    "print(firstString.casefold() == secondString.casefold()) # Checks both strings without case difference"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "id": "5a1914de-207f-4913-b386-d9c054ab797c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "   Python   \n",
+      "---Python---\n",
+      "****Hi****\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.center(width[, fillchar])\n",
+    "# Returns a centered string using spaces or the given fill character.\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.center(12)) # Center string in width 12 using spaces\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.center(12, \"-\")) # Center string in width 12 using -\n",
+    "\n",
+    "my_string = \"Hi\"\n",
+    "print(my_string.center(10, \"*\")) # Center string in width 10 using *"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "id": "846a0bb7-ccb9-4a25-9527-4e17517793b3",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "This is python class 0 20\n",
+      "3\n",
+      "2\n",
+      "1\n",
+      "2\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.count(substring, start, end)\n",
+    "# Counts how many times a substring appears in the string.\n",
+    "string = \"This is python class\"\n",
+    "print(string, 0, len(string))\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.count(\"a\")) # Count all a characters\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.count(\"a\", 2)) # Count a from index 2 to end\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.count(\"a\", 2, 5)) # Count a from index 2 to before index 5\n",
+    "\n",
+    "my_string = \"Python is easy and Python is powerful\"\n",
+    "print(my_string.count(\"Python\")) # Count word Python."
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 10,
+   "id": "24290d6c-8992-4cc2-99c1-258cc1055a10",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "b'Python'\n",
+      "b'Python'\n",
+      "b'Hello123'\n",
+      "b'cafe'\n"
+     ]
+    }
+   ],
+   "source": [
+    "#string.encode(encoding='utf-8', errors='strict')\n",
+    "# Converts the string into bytes using the given encoding.\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.encode()) # Encode using default utf-8\n",
+    "\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.encode(\"utf-8\")) # Encode using utf-8\n",
+    "\n",
+    "my_string = \"Hello123\"\n",
+    "print(my_string.encode(\"ascii\")) # Encode using ascii\n",
+    "\n",
+    "my_string = \"cafe\" + chr(233)\n",
+    "print(my_string.encode(\"ascii\", errors=\"ignore\")) # Ignore characters ascii cannot encode"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 11,
+   "id": "8a9e13cf-35c0-4145-b187-56b39ad8ba25",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "True\n",
+      "True\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.endswith(suffix[, start[, end]])\n",
+    "# Checks whether the string ends with the given suffix.\n",
+    "my_string = \"welcome.py\"\n",
+    "print(my_string.endswith(\".py\")) # Is string ending with .py?\n",
+    "\n",
+    "my_string = \"image.jpeg\"\n",
+    "print(my_string.endswith((\".jpg\", \".jpeg\", \".png\"))) # Is string ending with any image extension?\n",
+    "\n",
+    "my_string = \"Python Programming\"\n",
+    "print(my_string.endswith(\"Programming\", 7)) # Is Programming ending from index 7 to end?\n",
+    "\n",
+    "my_string = \"Python Programming\"\n",
+    "print(my_string.endswith(\"Program\", 7, 14)) # Is Program ending between index 7 and 14?"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "id": "0fc5e08f-ffed-4749-9761-097a94354c61",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Name    Age\n",
+      "Name    Age\n",
+      "A B C\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.expandtabs(tabsize=8)\n",
+    "# Replaces tab characters with spaces.\n",
+    "my_string = \"Name\\tAge\"\n",
+    "print(my_string.expandtabs()) # Replace tab using default tab size 8\n",
+    "\n",
+    "my_string = \"Name\\tAge\"\n",
+    "print(my_string.expandtabs(4)) # Replace tab using tab size 4\n",
+    "\n",
+    "my_string = \"A\\tB\\tC\"\n",
+    "print(my_string.expandtabs(2)) # Replace each tab using tab size 2"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "id": "3af173b8-e826-422d-a040-0bab8ffb8a68",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "6\n",
+      "3\n",
+      "3\n",
+      "-1\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.find(substring, start, end)\n",
+    "# Returns the first index of a substring. If it is not found, returns -1.\n",
+    "my_string = \"hello world\"\n",
+    "print(my_string.find(\"world\")) # Find world in full string\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.find(\"a\", 2)) # Find a from index 2\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.find(\"a\", 2, 5)) # Find a from index 2 to before index 5\n",
+    "\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.find(\"Java\")) # Returns -1 because Java is not found"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "id": "47757557-82fb-4441-9365-bc87c0b702cc",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "My name is Sachin\n",
+      "Sachin is learning Python\n",
+      "Riya is learning Python\n",
+      "Total marks: 95.68\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.format(*args, **kwargs)\n",
+    "# Formats values into placeholders inside the string.\n",
+    "my_string = \"My name is {}\"\n",
+    "print(my_string.format(\"Sachin\")) # Put value in empty placeholder\n",
+    "\n",
+    "my_string = \"{} is learning {}\"\n",
+    "print(my_string.format(\"Sachin\", \"Python\")) # Put values in order\n",
+    "\n",
+    "my_string = \"{name} is learning {course}\"\n",
+    "print(my_string.format(name=\"Riya\", course=\"Python\")) # Put values by name\n",
+    "\n",
+    "my_string = \"Total marks: {:.2f}\"\n",
+    "print(my_string.format(95.678)) # Show number with 2 decimal places"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "id": "ed78f450-1dc6-44ba-b2ec-dc2704a3fd96",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Riya is learning Python\n",
+      "Math: 92\n",
+      "Sachin lives in Pune\n"
+     ]
+    }
+   ],
+   "source": [
+    "#string.format_map(mapping)\n",
+    "#Formats placeholders using values from a dictionary-like mapping.\n",
+    "student = {\"name\": \"Riya\", \"course\": \"Python\"}\n",
+    "print(\"{name} is learning {course}\".format_map(student)) # Fill placeholders from dictionary\n",
+    "\n",
+    "marks = {\"subject\": \"Math\", \"score\": 92}\n",
+    "print(\"{subject}: {score}\".format_map(marks)) # Use subject and score keys\n",
+    "\n",
+    "employee = {\"name\": \"Sachin\", \"city\": \"Pune\"}\n",
+    "print(\"{name} lives in {city}\".format_map(employee)) # Use name and city keys"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "id": "9c4e2fa4-eeef-4f68-951d-ba158eb116a8",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "False\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.index(substring[, start[, end]])\n",
+    "# Returns the first index of a substring. If it is not found, it gives an error.\n",
+    "my_string = \"12345\"\n",
+    "print(my_string.isdecimal()) # Digits 0 to 9 only\n",
+    "\n",
+    "my_string = \"12.5\"\n",
+    "print(my_string.isdecimal()) # Dot is not decimal\n",
+    "\n",
+    "my_string = \"123abc\"\n",
+    "print(my_string.isdecimal()) # Letters are not decimal\n",
+    "\n",
+    "my_string = \"2026\"\n",
+    "print(my_string.isdecimal()) # All characters are decimal digits"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "id": "48c3ea73-31b4-44bd-b344-7f2644252549",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "True\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.isdigit()\n",
+    "# Returns True if all characters are digits.\n",
+    "my_string = \"2026\"\n",
+    "print(my_string.isdigit()) # Digits only\n",
+    "\n",
+    "my_string = \"20a6\"\n",
+    "print(my_string.isdigit()) # Letter makes it False\n",
+    "\n",
+    "my_string = \"007\"\n",
+    "print(my_string.isdigit()) # Leading zeros are still digits\n",
+    "\n",
+    "my_string = \"12.5\"\n",
+    "print(my_string.isdigit()) # Dot makes it False"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "id": "28b44fa7-662a-4aab-97ff-60027c580ff7",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "False\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.isidentifier()\n",
+    "# Returns True if the string can be used as a Python identifier name format.\n",
+    "my_string = \"student_name\"\n",
+    "print(my_string.isidentifier()) # Valid identifier with underscore\n",
+    "\n",
+    "my_string = \"2student\"\n",
+    "print(my_string.isidentifier()) # Identifier cannot start with number\n",
+    "\n",
+    "my_string = \"student name\"\n",
+    "print(my_string.isidentifier()) # Space is not allowed in identifier\n",
+    "\n",
+    "my_string = \"student_name2\"\n",
+    "print(my_string.isidentifier()) # Identifier can contain number after first character"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "id": "90def409-dc04-4189-8816-a2ce9028d4be",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "True\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.islower()\n",
+    "# Returns True if all alphabet letters are lowercase.\n",
+    "my_string = \"python\"\n",
+    "print(my_string.islower()) # All letters are lowercase\n",
+    "\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.islower()) # P is uppercase\n",
+    "\n",
+    "my_string = \"python123\"\n",
+    "print(my_string.islower()) # Numbers do not affect lowercase check\n",
+    "\n",
+    "my_string = \"python_sachin\"\n",
+    "print(my_string.islower()) # Underscore does not affect lowercase check"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "id": "850512bd-0653-4135-9a2a-c9992d6ba93e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "True\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.isnumeric()\n",
+    "my_string = \"12345\"\n",
+    "print(my_string.isnumeric()) # number only\n",
+    "my_string = \"123abc\"\n",
+    "print(my_string.isnumeric()) # letters make it false\n",
+    "my_string = \"007\"\n",
+    "print(my_string.isnumeric()) # leading zeros are numeric\n",
+    "my_string = \"12.5\"\n",
+    "print(my_string.isnumeric()) # dot makes it false\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 22,
+   "id": "87a7eb8f-34e6-44cb-9c98-37908be4e4ac",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "True\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.isprintable\n",
+    "# returns true if all characters can be printed on the screen.\n",
+    "my_string = \"Hello Python\"\n",
+    "print(my_string.isprintable()) # normal text is printable \n",
+    "my_string = \"Hello\\nPython\"\n",
+    "print(my_string.isprintable()) # newline is not printable\n",
+    "my_string = \"123 @ Python\"\n",
+    "print(my_string.isprintable()) # symbols and spaces are printable\n",
+    "my_string = \"Python\\tSachin\"\n",
+    "print(my_string.isprintable()) # tab is not printable"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "id": "91de9976-4ea8-4b4d-805c-2481c33201bd",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "True\n",
+      "False\n",
+      "False\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.isspace()\n",
+    "# returns true if all characers are whitespace characters.\n",
+    "my_string = \"   \"\n",
+    "print(my_string.isspace()) # spaces only\n",
+    "my_string = \"\\t\\n\"\n",
+    "print(my_string.isspace()) # tab and newline are whitespace\n",
+    "my_string = \" Python \"\n",
+    "print(my_string.isspace()) # contains letters, so false\n",
+    "my_string = \"\"\n",
+    "print(my_string.isspace()) # empty string is false "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 24,
+   "id": "b4c07039-7aa5-4361-b7dd-bc7384fcc566",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "True\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.istitle()\n",
+    "# Returns True if the string follows title case.\n",
+    "my_string = \"Python Programming\"\n",
+    "print(my_string.istitle()) # each word starts with capital letter\n",
+    "my_string = \"Python programming\"\n",
+    "print(my_string.istitle()) # programing starts with lowercase p\n",
+    "my_string = \"My Name Is Sachin\"\n",
+    "print(my_string.istitle()) # all words are title case\n",
+    "my_string = \"Python_Sachin\"\n",
+    "print(my_string.istitle()) # words around underscore are title case"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 25,
+   "id": "630d9712-eb43-4fc7-96c2-46a7e72446af",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "False\n",
+      "True\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.isupper()\n",
+    "# returns true if all alphabet letters are uppercase.\n",
+    "my_string = \"PYTHON\"\n",
+    "print (my_string.isupper()) # all letters are uppercase\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.isupper()) # python is lowercase\n",
+    "my_string = \"PYTHON123\"\n",
+    "print(my_string.isupper()) # number do not affect uppecase check\n",
+    "my_string = \"PYTHON_SACHIN\"\n",
+    "print(my_string.isupper()) # underscore does not affect uppercase check"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 27,
+   "id": "455eee12-3c45-49d3-b6ec-e641b2cdea17",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "python is easy\n",
+      "Sachin, Virat, Rohit\n",
+      "P-Y-T-H-O-N\n",
+      "A_B_C\n"
+     ]
+    }
+   ],
+   "source": [
+    "# separator.join(iterable)\n",
+    "# join items from an iterable into one string using the given separator.\n",
+    "words = [\"python\", \"is\", \"easy\"]\n",
+    "print(\" \".join(words)) # join list items with space\n",
+    "names = [\"Sachin\", \"Virat\", \"Rohit\"]\n",
+    "print(\", \".join(names)) # join list items with comma nd space\n",
+    "letters = [\"P\", \"Y\", \"T\", \"H\", \"O\", \"N\"]\n",
+    "print(\"-\".join(letters)) # join letters with hyphen\n",
+    "my_string = \"ABC\"\n",
+    "print(\"_\".join(my_string)) # join each character with underscore"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 32,
+   "id": "5e40d5ec-d955-435a-adb8-47132d883a7a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python    \n",
+      "Python----\n",
+      "Hi******\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.1just(width[, fillchar]) \n",
+    "# returns a left-aligned string using spaces or the given fill character.\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.ljust(10)) # Left align in width 10 using spaces\n",
+    "\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.ljust(10, \"-\")) # Left align in width 10 using -\n",
+    "\n",
+    "my_string = \"Hi\"\n",
+    "print(my_string.ljust(8, \"*\")) # Left align in width 8 using *"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 33,
+   "id": "788d62cc-7f0b-4b2c-b511-844992ab4a5f",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "python\n",
+      "python programming\n",
+      "python123\n",
+      "python_sachin\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.lower()\n",
+    "# converts all alphabet letters to \n",
+    "my_string = \"PYTHON\"\n",
+    "print(my_string.lower()) # convert uppercase to lowercase \n",
+    "my_string = \"Python Programming\"\n",
+    "print(my_string.lower()) # convert mixed case to loercase\n",
+    "my_string = \"PYTHON123\"\n",
+    "print(my_string.lower()) # numbers are unchaned \n",
+    "my_string = \"Python_Sachin\"\n",
+    "print(my_string.lower())"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 34,
+   "id": "37a7e2a8-cdd5-4274-a924-4991026ee04e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python\n",
+      "Python_sachin\n",
+      "example.com\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.lstrip([chars])\n",
+    "# removes spaces or given characters from the left side of the string.\n",
+    "my_string = \"   Python\"\n",
+    "print(my_string.lstrip()) # Remove spaces from left side\n",
+    "\n",
+    "my_string = \"___Python_sachin\"\n",
+    "print(my_string.lstrip(\"_\")) # Remove underscore from left side\n",
+    "\n",
+    "my_string = \"www.example.com\"\n",
+    "print(my_string.lstrip(\"w.\")) # Remove w and dot from left side\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 35,
+   "id": "2a6d6872-242d-4603-a275-fd5b952973f5",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "That at a cat\n",
+      "123de\n",
+      "hllo, mzng world!\n",
+      "@8(de\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.maketrans(x[,y[,z]])\n",
+    "# Creates a translation table for translate(). It can replace characters, delete characters, or use a dictionary mapping.\n",
+    "table = str.maketrans(\"is\", \"at\")\n",
+    "text = \"This is a cat\"\n",
+    "result = text.translate(table)\n",
+    "print(result) # i is replaced with a and s is replaced with t\n",
+    "\n",
+    "translation_table = str.maketrans(\"abc\", \"123\", \"x\")\n",
+    "text = \"abcdex\"\n",
+    "result = text.translate(translation_table)\n",
+    "print(result) # a, b, c are replaced with 1, 2, 3 and x is deleted\n",
+    "\n",
+    "translation_table = str.maketrans(\"\", \"\", \"aei\")\n",
+    "text = \"hello, amazing world!\"\n",
+    "result = text.translate(translation_table)\n",
+    "print(result) # Delete characters a, e, and i\n",
+    "\n",
+    "translation_table = str.maketrans({\"a\": \"@\", \"b\": \"8\", \"c\": \"(\"})\n",
+    "text = \"abcde\"\n",
+    "result = text.translate(translation_table)\n",
+    "print(result) # a becomes @, b becomes 8, and c becomes ("
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 37,
+   "id": "ccd7d60c-f126-4489-893a-5a7da169443a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "That at a cat\n",
+      "123de\n",
+      "hllo, mzng world!\n",
+      "@8(de\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.partition(separator)\n",
+    "# table = str.maketrans(\"is\", \"at\")\n",
+    "table = str.maketrans(\"is\", \"at\")\n",
+    "text = \"This is a cat\"\n",
+    "result = text.translate(table)\n",
+    "print(result) # i is replaced with a and s is replaced with t\n",
+    "\n",
+    "translation_table = str.maketrans(\"abc\", \"123\", \"x\")\n",
+    "text = \"abcdex\"\n",
+    "result = text.translate(translation_table)\n",
+    "print(result) # a, b, c are replaced with 1, 2, 3 and x is deleted\n",
+    "\n",
+    "translation_table = str.maketrans(\"\", \"\", \"aei\")\n",
+    "text = \"hello, amazing world!\"\n",
+    "result = text.translate(translation_table)\n",
+    "print(result) # Delete characters a, e, and i\n",
+    "\n",
+    "translation_table = str.maketrans({\"a\": \"@\", \"b\": \"8\", \"c\": \"(\"})\n",
+    "text = \"abcde\"\n",
+    "result = text.translate(translation_table)\n",
+    "print(result) # a becomes @, b becomes 8, and c becomes ("
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 38,
+   "id": "9b8c9128-256a-4651-bc0d-fa6838f62339",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Sharma\n",
+      "sachin\n",
+      "Hello Python\n",
+      "file.py\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.remove(prefix)\n",
+    "# Removes the given prefix if the string starts with it.\n",
+    "my_string = \"Mr. Sharma\"\n",
+    "print(my_string.removeprefix(\"Mr. \")) # Remove Mr. from beginning\n",
+    "\n",
+    "my_string = \"Python_sachin\"\n",
+    "print(my_string.removeprefix(\"Python_\")) # Remove Python_ from beginning\n",
+    "\n",
+    "my_string = \"Hello Python\"\n",
+    "print(my_string.removeprefix(\"Java\")) # Prefix not found, string unchanged\n",
+    "\n",
+    "my_string = \"test_file.py\"\n",
+    "print(my_string.removeprefix(\"test_\")) # Remove test_ from beginning\n"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 40,
+   "id": "bdc7306d-cee6-4d33-ac54-f2d39a05bad4",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "report\n",
+      "Python\n",
+      "Hello Python\n",
+      "image_backup\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.removesuffix(suffix)\n",
+    "# Removes the given suffix if the string ends with it.\n",
+    "my_string = \"report.pdf\"\n",
+    "print(my_string.removesuffix(\".pdf\")) # Remove .pdf from end\n",
+    "\n",
+    "my_string = \"Python_sachin\"\n",
+    "print(my_string.removesuffix(\"_sachin\")) # Remove _sachin from end\n",
+    "\n",
+    "my_string = \"Hello Python\"\n",
+    "print(my_string.removesuffix(\"Java\")) # Suffix not found, string unchanged\n",
+    "\n",
+    "my_string = \"image_backup.png\"\n",
+    "print(my_string.removesuffix(\".png\")) # Remove .png from end"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 41,
+   "id": "da769d2f-4a15-4ed7-9451-6de4f6a5e11e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "I like Python\n",
+      "two two two\n",
+      "two two one\n",
+      "Python sachin\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.replace(old, new[, count])\n",
+    "# Replaces occurrences of one substring with another substring.\n",
+    "my_string = \"I like Java\"\n",
+    "print(my_string.replace(\"Java\", \"Python\")) # Replace Java with Python\n",
+    "\n",
+    "my_string = \"one one one\"\n",
+    "print(my_string.replace(\"one\", \"two\")) # Replace all one with two\n",
+    "\n",
+    "my_string = \"one one one\"\n",
+    "print(my_string.replace(\"one\", \"two\", 2)) # Replace only first 2 occurrences\n",
+    "\n",
+    "my_string = \"Python_sachin\"\n",
+    "print(my_string.replace(\"_\", \" \")) # Replace underscore with space"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 42,
+   "id": "ae26eea1-c194-4a16-b5a9-7ae1478fe123",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "5\n",
+      "3\n",
+      "14\n",
+      "-1\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.rfind(substring[, start[, end]])\n",
+    "# Returns the last index of a substring. If it is not found, returns -1.\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.rfind(\"a\")) # Find last a in full string\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.rfind(\"a\", 0, 4)) # Find last a from index 0 to before index 4\n",
+    "\n",
+    "my_string = \"Python_sachin_python\"\n",
+    "print(my_string.rfind(\"python\")) # Find last python\n",
+    "\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.rfind(\"Java\")) # Returns -1 because Java is not found"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 43,
+   "id": "06e28ef9-ba7a-43f8-9b1a-75265ef2819c",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "5\n",
+      "3\n",
+      "14\n",
+      "substring not found\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.rindex(substring[, start[, end]])\n",
+    "# Returns the last index of a substring. If it is not found, it gives an error.\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.rindex(\"a\")) # Find last a in full string\n",
+    "\n",
+    "my_string = \"banana\"\n",
+    "print(my_string.rindex(\"a\", 0, 4)) # Find last a from index 0 to before index 4\n",
+    "\n",
+    "my_string = \"Python_sachin_Python\"\n",
+    "print(my_string.rindex(\"Python\")) # Find last Python\n",
+    "\n",
+    "my_string = \"Python\"\n",
+    "try:\n",
+    "    print(my_string.rindex(\"Java\")) # Gives error because Java is not found\n",
+    "except ValueError:\n",
+    "    print(\"substring not found\")"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 44,
+   "id": "66061314-36eb-4fd6-9605-79dcce5a82fd",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "    Python\n",
+      "----Python\n",
+      "00042\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.rjust(width[,fillchar])\n",
+    "# returns a right-aligned string using spaces or the given fill character.\n",
+    "my_string = \"Python\"\n",
+    "print(my_string.rjust(10)) # right align in width 10 using spaces \n",
+    "my_string = \"Python\"\n",
+    "print(my_string.rjust(10, \"-\")) # right align in width 10 using -\n",
+    "my_string = \"42\"\n",
+    "print(my_string.rjust(5, \"0\")) # right align in width 5 using 0"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 45,
+   "id": "7cebacb4-dc14-4b4f-941f-37366ce46880",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "('one-two', '-', 'three')\n",
+      "('Python_sachin', '_', 'kumar')\n",
+      "('python', '@', 'example.com')\n",
+      "('', '', 'hello world')\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.rpartition(separator)\n",
+    "# splits the string into three parts using the last occurrence of the hyphen\n",
+    "my_string = \"one-two-three\"\n",
+    "print(my_string.rpartition(\"-\")) # split at last hyphen\n",
+    "my_string = \"Python_sachin_kumar\"\n",
+    "print(my_string.rpartition(\"_\")) # split at last underscore\n",
+    "my_string = \"python@example.com\"\n",
+    "print(my_string.rpartition(\"@\")) # split at last @\n",
+    "my_string = \"hello world\" \n",
+    "print(my_string.rpartition(\"-\")) # seprator not found, first two parts are empty"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 46,
+   "id": "f9f6cb05-fa52-4480-9660-6599039a3f16",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['apple', 'banana', 'cherry']\n",
+      "['apple,banana', 'cherry']\n",
+      "['Python_sachin', 'kumar']\n",
+      "['Python', 'is', 'easy']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.rsplit(separator=None, maxsplit=-1)\n",
+    "# splits the string from the right side.\n",
+    "my_string = \"apple,banana,cherry\"\n",
+    "print(my_string.rsplit(\",\")) # split by comma from right, all parts\n",
+    "my_string = \"apple,banana,cherry\"\n",
+    "print(my_string.rsplit(\",\", 1)) # split  by comma from right, only 1 split\n",
+    "my_string =\"Python_sachin_kumar\"\n",
+    "print(my_string.rsplit(\"_\", 1)) # split by underscore from right, only 1 split\n",
+    "my_string =\"Python is easy\"\n",
+    "print(my_string.rsplit()) # split by spaces from right"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 48,
+   "id": "85eaac1f-b1a6-47c3-b2bc-3de97a906532",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python\n",
+      "Python_sachin\n",
+      "file\n",
+      "  Python\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.rstrip([chars])\n",
+    "# removes spaces or given charcters from the right side of the string.\n",
+    "my_string = \"Python  \"\n",
+    "print(my_string.rstrip()) # remove spaces from right side \n",
+    "my_string = \"Python_sachin___\"\n",
+    "print(my_string.rstrip(\"_\")) # remove underscore from right side\n",
+    "my_string = \"file.txt\"\n",
+    "print(my_string.rstrip(\".txt\")) # remove any dot, t, or x from right side\n",
+    "my_string = \"  Python\"\n",
+    "print(my_string.rstrip()) # left side spaces are not removed"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 49,
+   "id": "24e0405e-09ea-44f4-89e8-870ecce432d0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['Python', 'is', 'easy']\n",
+      "['Python', 'sachin']\n",
+      "['apple', 'banana', 'cherry']\n",
+      "['aplle', 'banana,cherry']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.split(separator= None,maxsplit=-1)\n",
+    "# splits the string into a list.\n",
+    "my_string = \"Python is easy\"\n",
+    "print(my_string.split()) # split by spaces\n",
+    "my_string = \"Python_sachin\"\n",
+    "print(my_string.split(sep=\"_\", maxsplit=-1)) # split by underscore, all parts\n",
+    "my_string = \"apple,banana,cherry\"\n",
+    "print(my_string.split(\",\")) # split by comma, all parts\n",
+    "my_string = \"aplle,banana,cherry\"\n",
+    "print(my_string.split(\",\", 1)) # split by comma, only 1 split from left"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 51,
+   "id": "d811309a-5bcb-4105-9d4a-293e0f163e0a",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "['Python', 'Java', 'C++']\n",
+      "['Python\\n', 'Java\\n', 'C++']\n",
+      "['line1', 'line2']\n",
+      "['single line']\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.splitlines(keepends=False)\n",
+    "# split the string at line breaks and returns a list\n",
+    "my_string = \"Python\\nJava\\nC++\"\n",
+    "print(my_string.splitlines()) # split lines and remove line break characters\n",
+    "my_string = \"Python\\nJava\\nC++\"\n",
+    "print(my_string.splitlines(keepends=True)) # split lines and keep lie break characters\n",
+    "my_string = \"line1\\r\\nline2\"\n",
+    "print(my_string.splitlines()) # split windows-split line break\n",
+    "my_string = \"single line\"\n",
+    "print(my_string.splitlines()) # no line break, returns one item"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 54,
+   "id": "1a6ffd7e-8467-4495-94d2-3956531ac88e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "True\n",
+      "True\n",
+      "True\n",
+      "True\n",
+      "True\n",
+      "True\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.startswith(prefix[,start[,end]])\n",
+    "# checks whether the string starts with the given prefix.\n",
+    "my_string = \"Python Programming\"\n",
+    "print(my_string.startswith(\"P\")) # is string starting with p?\n",
+    "print(my_string.startswith(\"Python\")) # is string starting with Python?\n",
+    "print(my_string.startswith(\"P\", 7)) # is p starting from idex 7?\n",
+    "print(my_string.startswith(\"Pro\", 7)) # is pro starting from index 7?\n",
+    "print(my_string.startswith(\"Programming\", 7, 18)) # is programming starting between index 7 and 8\n",
+    "\n",
+    "my_string = \"main.py\"\n",
+    "print(my_string.startswith((\"main\", \"test\"))) # is string starting with main or test?"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 55,
+   "id": "9eb4e991-d6be-41e5-8f40-923d0fa2758b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Pyton\n",
+      " Pyton \n",
+      "Hello\n",
+      "Python\n"
+     ]
+    }
+   ],
+   "source": [
+    "#string.strip([hars])\n",
+    "# removes spaces or given charcters from both sides of the string.\n",
+    "my_string = \" Pyton \"\n",
+    "print(my_string.strip()) # removes spasec from both sides\n",
+    "my_sting = \"___Python___\"\n",
+    "print(my_string.strip(\"-\")) # remove underscore from both sides\n",
+    "my_string = \"...Hello...\"\n",
+    "print(my_string.strip(\".\")) # remove dot from both  sides\n",
+    "my_string = \"xyPython\"\n",
+    "print(my_string.strip(\"xy\")) # remove x or y from both sides"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 56,
+   "id": "b34038b3-f2f7-412c-83fb-b48a4f3af49b",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "pYtHoN\n",
+      "pYTHON_SACHIN\n",
+      "hello WORLD\n",
+      "pYTHON123\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.swapcase()\n",
+    "# converts lowercase letters to uppercase letters to lowercase.\n",
+    "my_string = \"PyThOn\"\n",
+    "print(my_string.swapcase()) # lowercase become uppercase and uppercase becomes\n",
+    "my_string = \"Python_sachin\"\n",
+    "print(my_string.swapcase()) # swap case around underscore too\n",
+    "my_string = \"HELLO world\"\n",
+    "print(my_string.swapcase()) # HELLO become hello and world become WORLD\n",
+    "my_string = \"Python123\"\n",
+    "print(my_string.swapcase()) # number are unchanged "
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 57,
+   "id": "ee20c189-0e95-4c7c-b7cd-1111b7fde9ec",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "Python Programming\n",
+      "Python_Sachin\n",
+      "Hello World 123\n",
+      "Python'S Class\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.title()\n",
+    "# converts the first letter of each word to uppercase.\n",
+    "my_string = \"python programming\"\n",
+    "print(my_string.title()) # first letter of each word become uppercase \n",
+    "my_string = \"python_sachin\"\n",
+    "print(my_string.title()) # first letter after underscore also become uppercase\n",
+    "my_string = \"hello world 123\"\n",
+    "print(my_string.title()) # number are unchanged\n",
+    "my_string = \"python's class\"\n",
+    "print(my_string.title()) # title case is applied around apostrophe too"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 60,
+   "id": "3b3bf06b-d8a7-443a-879e-a176ed80134e",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "that at cat\n",
+      "123de\n",
+      "hllo, mzng world!\n",
+      "@8(de\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.translate(table)\n",
+    "# returns a translated string using a translation table created by maketrans().\n",
+    "table = str.maketrans(\"is\", \"at\")\n",
+    "text = \"this is cat\"\n",
+    "print(text.translate(table)) # apply table: i -> a and s -> t\n",
+    "translation_table = str.maketrans(\"abc\", \"123\", \"x\")\n",
+    "text = \"abcdex\"\n",
+    "print(text.translate(translation_table)) # replace a, b, c, and delete x\n",
+    "translation_table = str.maketrans(\"\", \"\", \"aei\")\n",
+    "text = \"hello, amazing world!\"\n",
+    "print(text.translate(translation_table)) # delete a, e and i\n",
+    "translation_table = str.maketrans({\"a\": \"@\",\"b\": \"8\", \"c\": \"(\"})\n",
+    "text = \"abcde\"\n",
+    "print(text.translate(translation_table)) # use dictionary translation table"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 61,
+   "id": "19941d95-e8b8-44d6-9dee-b5c74a3ee3c0",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "PYTHON\n",
+      "PYTHON_SACHIN\n",
+      "PYTHON123\n",
+      "PYTHON PROGRAMMING\n"
+     ]
+    }
+   ],
+   "source": [
+    "#string.upper()\n",
+    "#convert all alphabet letters to uppercase\n",
+    "my_string = \"python\"\n",
+    "print(my_string.upper()) # convert lowercase to uppercase\n",
+    "my_string = \"Python_sachin\"\n",
+    "print(my_string.upper()) # convert letters around underscore to uppercase\n",
+    "my_string = \"python123\"\n",
+    "print(my_string.upper()) # numbers are unchanged\n",
+    "my_string = \"Python Programming\"\n",
+    "print(my_string.upper()) # convert full sentence to uppercase"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 62,
+   "id": "3b2cbf83-f263-4565-907c-99879b7198aa",
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "___Python___\n",
+      "-0042\n",
+      "123456\n",
+      "0007\n"
+     ]
+    }
+   ],
+   "source": [
+    "# string.zfill(width)\n",
+    "# adds zeros at beginning of the string until it reaches the given width\n",
+    "my_string = \"42\"\n",
+    "print(my_sting.zfill(5)) # add zeros to make width 5\n",
+    "my_string = \"-42\"\n",
+    "print(my_string.zfill(5)) # add zeros after minus sign\n",
+    "my_string = \"123456\"\n",
+    "print(my_string.zfill(4)) # width already smaller, so string unchanged\n",
+    "my_string = \"7\"\n",
+    "print(my_string.zfill(4)) # add zeros to make width 3"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "id": "700a2f48-26a7-4b56-b441-aaa8c50d0f28",
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.14.6"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 5
+}
